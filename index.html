@@ -58,6 +58,8 @@ h2{font-size:28px;margin:0 0 8px}
 .step:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--acc);font-size:18px}
 .shot{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .shot img{display:block;width:100%;height:auto}
+.shot a{display:block}
+.shot.wide{max-width:100%}
 .shot figcaption{padding:10px 14px;font-size:13px;color:var(--mut)}
 .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 0}
 .chain span{background:#1f2433;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px}
@@ -116,6 +118,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
   <div class="card"><div class="stat">40+ sekme<small>harita, tablo, süreç, log, Jira ve istatistik görünümleri</small></div></div>
   <div class="card"><div class="stat">1 sayfa<small>sunucusuz açılır; veri, sekme açıldıkça yüklenir</small></div></div>
  </div>
+
+ <div style="margin-top:16px"><figure class="shot wide"><a href="docs/ekran/jira-genel.jpg" target="_blank"><img src="docs/ekran/jira-genel.jpg" alt="Jira · Genel Bakış: kapsam raporu, takvim ve aşama × proje" loading="lazy"></a><figcaption>Jira · Genel Bakış: kapsam raporu, takvim ve aşama × proje</figcaption></figure></div>
 </section>
 
 <section id="icerik">
@@ -147,6 +151,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
    <li>Bildir: hata ya da geliştirme isteği, ekran görüntüsüyle</li>
    <li>Ekran kılavuzları: yapay zekânın ekranı açıp görselleriyle yazdığı kullanıcı kılavuzları</li></ul></div>
  </div>
+
+ <div class="grid g2" style="margin-top:16px"><figure class="shot"><a href="docs/ekran/jira-pano.jpg" target="_blank"><img src="docs/ekran/jira-pano.jpg" alt="Jira · Pano: açık maddeler aşama sütunlarında, bekleme günüyle" loading="lazy"></a><figcaption>Jira · Pano: açık maddeler aşama sütunlarında, bekleme günüyle</figcaption></figure><figure class="shot"><a href="docs/ekran/cm-ekran-sorulari.jpg" target="_blank"><img src="docs/ekran/cm-ekran-sorulari.jpg" alt="Ekran soruları: muayene formunun soruları ve görünme şartları" loading="lazy"></a><figcaption>Ekran soruları: muayene formunun soruları ve görünme şartları</figcaption></figure><figure class="shot"><a href="docs/ekran/cm-kolon-anlamlari.jpg" target="_blank"><img src="docs/ekran/cm-kolon-anlamlari.jpg" alt="Kolon anlamları: tablo ve kolonların açıklaması, kullanıldığı kod" loading="lazy"></a><figcaption>Kolon anlamları: tablo ve kolonların açıklaması, kullanıldığı kod</figcaption></figure><figure class="shot"><a href="docs/ekran/cm-loglar.jpg" target="_blank"><img src="docs/ekran/cm-loglar.jpg" alt="Loglar: her logun ne kaydettiği, nerede tutulduğu, açık / kapalı durumu" loading="lazy"></a><figcaption>Loglar: her logun ne kaydettiği, nerede tutulduğu, açık / kapalı durumu</figcaption></figure></div>
 </section>
 
 <section id="nasil">
@@ -165,6 +171,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
    <span>Utility / DAL</span><i>→</i><span>PKG_MUAYENE.KAYDET</span><i>→</i><span>KLINIK.MUAYENE_DETAY</span></div>
   <p style="margin-top:12px">Ters yönde de çalışır: bir tablo ya da prosedür seçilince ona ulaşan bütün ekranlar listelenir (etki analizi).</p>
  </div>
+
+ <div class="grid g2" style="margin-top:16px"><figure class="shot"><a href="docs/ekran/cm-ekran-tablo.jpg" target="_blank"><img src="docs/ekran/cm-ekran-tablo.jpg" alt="Ekran ⇄ Tablo: ekrandan prosedüre ve tabloya katman katman" loading="lazy"></a><figcaption>Ekran ⇄ Tablo: ekrandan prosedüre ve tabloya katman katman</figcaption></figure><figure class="shot"><a href="docs/ekran/cm-surecler.jpg" target="_blank"><img src="docs/ekran/cm-surecler.jpg" alt="Süreçler: muayene gibi bir işleyişin adım adım akışı" loading="lazy"></a><figcaption>Süreçler: muayene gibi bir işleyişin adım adım akışı</figcaption></figure></div>
 </section>
 
 <section id="yetkinlik">
@@ -184,6 +192,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
   <div class="card"><span class="k" style="background:var(--gn)">Altyapı</span><h3>Sunucu ve güvenlik</h3>
    <p>Linux, nginx, systemd zamanlayıcıları, Docker; salt okunur veri erişimi, metin maskeleme, anahtarların modelden ve sayfadan uzak tutulması.</p></div>
  </div>
+
+ <div class="grid g2" style="margin-top:16px"><figure class="shot"><a href="docs/ekran/cm-arayuz.jpg" target="_blank"><img src="docs/ekran/cm-arayuz.jpg" alt="Arayüz haritası: hekimin menüden ulaştığı ekranlar" loading="lazy"></a><figcaption>Arayüz haritası: hekimin menüden ulaştığı ekranlar</figcaption></figure><figure class="shot"><a href="docs/ekran/genel.jpg" target="_blank"><img src="docs/ekran/genel.jpg" alt="Genel: hastane göstergeleri ve yayın etkisi" loading="lazy"></a><figcaption>Genel: hastane göstergeleri ve yayın etkisi</figcaption></figure></div>
 </section>
 
 <section id="test">
@@ -205,6 +215,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
    <li>Yazılımcıya geri gönderme: analist diliyle hazır kısa yorum</li>
    <li>Dokümantasyon: madde için görselli belge, testsiz de üretilebilir</li></ul></div>
  </div>
+
+ <div style="margin-top:16px"><figure class="shot wide"><a href="docs/ekran/jira-test-akis.jpg" target="_blank"><img src="docs/ekran/jira-test-akis.jpg" alt="Testler · Akış: biten testler, sonuçları, bulunan hatalar ve beklentiler" loading="lazy"></a><figcaption>Testler · Akış: biten testler, sonuçları, bulunan hatalar ve beklentiler</figcaption></figure></div>
 </section>
 
 <section id="dok">
@@ -232,6 +244,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;colo
    <li>Gün sonunda maddelere tür, zorluk ve hasta güvenliği puanı</li>
    <li>Her sekme ve özellik için tarihli iç belgeler; kararlar ve "dikkat" notları</li></ul></div>
  </div>
+
+ <div class="grid g2" style="margin-top:16px"><figure class="shot"><a href="docs/ekran/jira-madde.jpg" target="_blank"><img src="docs/ekran/jira-madde.jpg" alt="Madde kartı: açıklama, yorumlar, ekler ve otomatik çıkarılan test kartı" loading="lazy"></a><figcaption>Madde kartı: açıklama, yorumlar, ekler ve otomatik çıkarılan test kartı</figcaption></figure><figure class="shot"><a href="docs/ekran/jira-ekip.jpg" target="_blank"><img src="docs/ekran/jira-ekip.jpg" alt="Ekip: rol bazında madde, puan ve iş yükü" loading="lazy"></a><figcaption>Ekip: rol bazında madde, puan ve iş yükü</figcaption></figure></div>
 </section>
 
 <section id="ekran">
