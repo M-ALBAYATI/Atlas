@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/atlas-logo.svg" width="120" alt="Atlas logosu"></p>
+
 # Atlas — hastane yazılımı için kod haritası, Jira paneli ve yapay zekâ ile test otomasyonu
 
 **Fikir, tasarım, logo ve geliştirme:** Mübarek ALBAYATI. Atlas'ın fikri, tasarımı, logosu ve bütün geliştirmesi ona aittir.
