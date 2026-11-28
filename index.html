@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas — Proje Tanıtımı</title>
+<meta name="description" content="Atlas: hastane yazılımı için kod haritası, Jira paneli ve yapay zekâ ile test otomasyonu. Mübarek ALBAYATI.">
+<style>
+:root{--bg:#10131b;--panel:#171b26;--line:#272d3d;--tx:#e6e8ef;--mut:#9aa1b5;--acc:#a78bfa;--cm:#4fc3f7;--en:#f472b6;--mm:#86efac;--ad:#fdba74;--jr:#c4b5fd;--gn:#f0abfc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,#2a1452 0%,#1a1036 55%,#10131b 100%);border-bottom:1px solid var(--line)}
+header .wrap{padding-top:32px;padding-bottom:28px}
+.brand{display:flex;align-items:center;gap:16px}.brand svg{flex:none;border-radius:16px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--jr);border:1px solid #4c3a85;border-radius:20px;padding:3px 12px}
+h1{font-size:44px;line-height:1.1;margin:16px 0 12px;letter-spacing:-.01em}
+h1 span{color:var(--acc)}
+.lead{font-size:18px;color:#cfd3e0;max-width:760px;margin:0}
+.owner{margin-top:14px;color:var(--mut);font-size:14px}
+.ozet{margin-top:20px;max-width:760px;background:rgba(23,27,38,.7);border:1px solid #4c3a85;border-radius:14px;padding:14px 18px}
+.ozet>b{color:var(--jr);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.ozet ul{margin:8px 0 0;padding-left:18px;color:#d5d9e5}
+.ozet li{margin:4px 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.p{background:var(--acc);color:#1a1036}
+.btn.s{border:1px solid #4c3a85;color:var(--tx)}
+.note{margin-top:22px;font-size:13px;color:var(--mut);max-width:760px;border-left:3px solid #4c3a85;padding-left:12px}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(16,19,27,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:12px}
+nav.toc a{white-space:nowrap;color:#cfd3e0;text-decoration:none;font-size:15px;font-weight:600;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);transition:background .15s,border-color .15s,color .15s}
+nav.toc a:hover{border-color:#6d5bb8;color:#fff}
+nav.toc a.on{background:var(--acc);border-color:var(--acc);color:#1a1036}
+main section{display:none}
+main section.on{display:block}
+section{padding:36px 0 8px}
+h2{font-size:28px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 28px;max-width:780px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:#c3c8d6;font-size:14px}
+.card ul{margin:8px 0 0;padding-left:18px;color:#c3c8d6;font-size:14px}
+.card li{margin:3px 0}
+.k{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;margin-bottom:10px;color:#111}
+.stat{font-size:30px;font-weight:700;color:var(--acc);line-height:1.1}
+.stat small{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:4px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:stretch}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.step b{display:block;font-size:12px;color:var(--acc);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.step h4{margin:0 0 6px;font-size:16px}
+.step p{margin:0;font-size:13px;color:#c3c8d6}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--acc);font-size:18px}
+.shot{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:10px 14px;font-size:13px;color:var(--mut)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 0}
+.chain span{background:#1f2433;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px}
+.chain i{color:var(--acc);font-style:normal}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:#c4b5fd;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td:first-child{font-weight:600;white-space:nowrap}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:13px}
+@media (max-width:860px){.g3{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.step:nth-child(2)::after{display:none}}
+@media (max-width:600px){nav.toc .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav.toc .wrap::-webkit-scrollbar{display:none}nav.toc a{font-size:14px;padding:8px 14px}.wrap{padding:0 16px}h1{font-size:32px}.lead{font-size:16px}.g3,.g2,.flow{grid-template-columns:1fr}.step::after{display:none}td:first-child{white-space:normal}section{padding-top:40px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <div class="brand"><svg class="logo" viewBox="0 0 64 64" width="76" height="76" aria-hidden="true"><defs><linearGradient id="lg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e1065"/><stop offset=".65" stop-color="#4c1d95"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient><linearGradient id="lgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="lge" x1="0" x2="1"><stop offset="0" stop-color="#f472b6" stop-opacity="0"/><stop offset=".1" stop-color="#f472b6"/><stop offset=".9" stop-color="#f472b6"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></linearGradient><filter id="lgw" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="lgt" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation=".8" result="b"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope=".7"/></feComponentTransfer><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="9.5" y="9.5" width="45.0" height="45.0" rx="11" fill="url(#lg0)"/><path d="M20.5 9.5 L20.56 9.5 Q22.24 6.64 23.92 9.5 L26.58 9.5 L27.56 10.64 L29.24 4.3 L31.06 11.06 L32.32 9.5 L33.44 9.5 Q35.68 6.28 37.92 9.5 L43.5 9.5 A11 11 0 0 1 54.5 20.5 L54.5 26.31 Q56.48 27.99 54.5 29.67 L54.5 32.33 L53.71 33.31 L58.1 34.99 L53.42 36.81 L54.5 38.07 L54.5 39.19 Q56.73 41.43 54.5 43.67 L54.5 43.5 A11 11 0 0 1 43.5 54.5 L42.98 54.5 Q41.3 56.15 39.62 54.5 L36.96 54.5 L35.98 53.84 L34.3 57.5 L32.48 53.6 L31.22 54.5 L30.1 54.5 Q27.86 56.36 25.62 54.5 L20.5 54.5 A11 11 0 0 1 9.5 43.5 L9.5 37.92 Q7.08 36.24 9.5 34.56 L9.5 31.9 L10.47 30.92 L5.1 29.24 L10.82 27.42 L9.5 26.16 L9.5 25.04 Q6.77 22.8 9.5 20.56 L9.5 20.5 A11 11 0 0 1 20.5 9.5 Z" fill="none" stroke="url(#lgr)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path class="plg-p" d="M20.5 9.5 L20.56 9.5 Q22.24 6.64 23.92 9.5 L26.58 9.5 L27.56 10.64 L29.24 4.3 L31.06 11.06 L32.32 9.5 L33.44 9.5 Q35.68 6.28 37.92 9.5 L43.5 9.5 A11 11 0 0 1 54.5 20.5 L54.5 26.31 Q56.48 27.99 54.5 29.67 L54.5 32.33 L53.71 33.31 L58.1 34.99 L53.42 36.81 L54.5 38.07 L54.5 39.19 Q56.73 41.43 54.5 43.67 L54.5 43.5 A11 11 0 0 1 43.5 54.5 L42.98 54.5 Q41.3 56.15 39.62 54.5 L36.96 54.5 L35.98 53.84 L34.3 57.5 L32.48 53.6 L31.22 54.5 L30.1 54.5 Q27.86 56.36 25.62 54.5 L20.5 54.5 A11 11 0 0 1 9.5 43.5 L9.5 37.92 Q7.08 36.24 9.5 34.56 L9.5 31.9 L10.47 30.92 L5.1 29.24 L10.82 27.42 L9.5 26.16 L9.5 25.04 Q6.77 22.8 9.5 20.56 L9.5 20.5 A11 11 0 0 1 20.5 9.5 Z" pathLength="100" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(32 32) scale(0.615) translate(-32 -32)"><path d="M12 32 L14.2 28.4 L10.4 27 L13 23.2" fill="none" stroke="#22d3ee" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#lgw)"/><path class="plb-p" d="M12 32 L14.2 28.4 L10.4 27 L13 23.2" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="21" r="2.3" fill="#22d3ee" stroke="#fff" stroke-width="1"/><path d="M13 18.7V16" stroke="#22d3ee" stroke-opacity=".7" stroke-width="1"/><g filter="url(#lgt)" class="plg" data-tt="Clinical Management" style="--pc:#22d3ee"><rect x="6.5" y="6" width="13" height="10" rx="2" fill="#140d2e" stroke="#22d3ee" stroke-width="1.1"/><path d="M7.5 9.2h11" stroke="#22d3ee" stroke-width="1"/><rect x="6.5" y="6" width="13" height="3.2" rx="2" fill="#22d3ee" fill-opacity=".85"/></g><path d="M8.7 11.6h6M8.7 13.8h8.5" stroke="#22d3ee" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/><path d="M21 32 L18.8 35.6 L22.6 37 L20 40.8" fill="none" stroke="#ffb74d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#lgw)"/><path class="plb-p" d="M21 32 L18.8 35.6 L22.6 37 L20 40.8" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="43" r="2.3" fill="#ffb74d" stroke="#fff" stroke-width="1"/><path d="M20 45.3V48" stroke="#ffb74d" stroke-opacity=".7" stroke-width="1"/><g filter="url(#lgt)" class="plg" data-tt="CM Admin" style="--pc:#ffb74d"><rect x="13.5" y="48" width="13" height="10" rx="2" fill="#140d2e" stroke="#ffb74d" stroke-width="1.1"/><path d="M14.5 51.2h11" stroke="#ffb74d" stroke-width="1"/><rect x="13.5" y="48" width="13" height="3.2" rx="2" fill="#ffb74d" fill-opacity=".85"/></g><path d="M15.7 53.6h6M15.7 55.8h8.5" stroke="#ffb74d" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/><path d="M44 32 L46.2 28.4 L42.4 27 L45 23.2" fill="none" stroke="#81c784" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#lgw)"/><path class="plb-p" d="M44 32 L46.2 28.4 L42.4 27 L45 23.2" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="45" cy="21" r="2.3" fill="#81c784" stroke="#fff" stroke-width="1"/><path d="M45 18.7V16" stroke="#81c784" stroke-opacity=".7" stroke-width="1"/><g filter="url(#lgt)" class="plg" data-tt="Material Management" style="--pc:#81c784"><rect x="38.5" y="6" width="13" height="10" rx="2" fill="#140d2e" stroke="#81c784" stroke-width="1.1"/><path d="M39.5 9.2h11" stroke="#81c784" stroke-width="1"/><rect x="38.5" y="6" width="13" height="3.2" rx="2" fill="#81c784" fill-opacity=".85"/></g><path d="M40.7 11.6h6M40.7 13.8h8.5" stroke="#81c784" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/><path d="M53 32 L50.8 35.6 L54.6 37 L52 40.8" fill="none" stroke="#f472b6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#lgw)"/><path class="plb-p" d="M53 32 L50.8 35.6 L54.6 37 L52 40.8" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="43" r="2.3" fill="#f472b6" stroke="#fff" stroke-width="1"/><path d="M52 45.3V48" stroke="#f472b6" stroke-opacity=".7" stroke-width="1"/><g filter="url(#lgt)" class="plg" data-tt="E-Nabız" style="--pc:#f472b6"><rect x="45.5" y="48" width="13" height="10" rx="2" fill="#140d2e" stroke="#f472b6" stroke-width="1.1"/><path d="M46.5 51.2h11" stroke="#f472b6" stroke-width="1"/><rect x="45.5" y="48" width="13" height="3.2" rx="2" fill="#f472b6" fill-opacity=".85"/></g><path d="M47.7 53.6h6M47.7 55.8h8.5" stroke="#f472b6" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"/><path d="M4 32h21l2.5-5.5 3.2 13 3.6-17 3.2 13.5 2.3-4H60" fill="none" stroke="url(#lge)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#lgw)"/><path class="plc-p" d="M4 32h21l2.5-5.5 3.2 13 3.6-17 3.2 13.5 2.3-4H60" pathLength="100" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path class="plt-p plt-a" d="M13 23.2 L10.4 27 L14.2 28.4 L12 32 L25 32 L27.5 26.5 L30.7 39.5 L34.3 22.5 L37.5 36 L39.8 32 L53 32 L50.8 35.6 L54.6 37 L52 40.8" pathLength="100" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="plt-p plt-b" d="M45 23.2 L42.4 27 L46.2 28.4 L44 32 L39.8 32 L37.5 36 L34.3 22.5 L30.7 39.5 L27.5 26.5 L25 32 L21 32 L18.8 35.6 L22.6 37 L20 40.8" pathLength="100" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-s plz-a" d="M13 6 H6.5 V16 H13" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-s plz-a" d="M13 6 H19.5 V16 H13" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-e plz-a" d="M52 48 H45.5 V58 H52" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-e plz-a" d="M52 48 H58.5 V58 H52" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-s plz-b" d="M45 6 H38.5 V16 H45" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-s plz-b" d="M45 6 H51.5 V16 H45" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-e plz-b" d="M20 48 H13.5 V58 H20" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-e plz-b" d="M20 48 H26.5 V58 H20" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-m1 plz-a" d="M13 16 V23.2 L10.4 27 L14.2 28.4 L12 32" pathLength="100" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-b1 plz-a" d="M12 32 H4" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-m2 plz-a" d="M12 32 L25 32 L27.5 26.5 L30.7 39.5 L34.3 22.5 L37.5 36 L39.8 32 L53 32" pathLength="100" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-m3 plz-a" d="M53 32 L50.8 35.6 L54.6 37 L52 40.8 V48" pathLength="100" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-b2 plz-a" d="M53 32 H60" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-m1 plz-b" d="M45 16 V23.2 L42.4 27 L46.2 28.4 L44 32" pathLength="100" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-b1 plz-b" d="M44 32 H60" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-m2 plz-b" d="M44 32 L39.8 32 L37.5 36 L34.3 22.5 L30.7 39.5 L27.5 26.5 L25 32 L21 32" pathLength="100" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-m3 plz-b" d="M21 32 L18.8 35.6 L22.6 37 L20 40.8 V48" pathLength="100" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="plz plz-b2 plz-b" d="M21 32 H4" pathLength="100" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span class="tag">Proje tanıtımı · vitrin sürümü</span></div>
+  <h1><span>Atlas</span> — hastane yazılımının haritası</h1>
+  <p class="lead">Dört uygulamadan oluşan büyük bir hastane bilgi sisteminin kodunu, veritabanını, ekranlarını ve Jira sürecini tek sayfada gösteren;
+   Jira maddelerini yapay zekâ ajanına tarayıcıda test ettiren, uçtan uca kendi geliştirdiğim bir platform.</p>
+  <div class="ozet"><b>Kısaca</b>
+   <ul><li><b>Kod haritası:</b> dört uygulamada her ekranın hangi düğmeyle açıldığı ve hangi prosedür ile tabloya ulaştığı.</li>
+   <li><b>Jira paneli:</b> kapsam, ekip, iş yükü, pano ve her madde için hazır test kartı.</li>
+   <li><b>Yapay zekâ ile test:</b> kurduğum ajan altyapısı maddeyi okur, test planını çıkarır, tarayıcıyı kendisi sürer; kanıtlı sonuç, video ve PDF rapor üretir.</li>
+   <li><b>Yapay zekâ ile dokümantasyon:</b> her madde için görselli belge, her ekran için etkileşimli kullanıcı kılavuzu.</li>
+   <li><b>Kendi kendine güncellenir:</b> kod, veritabanı ve Jira'dan her gün yeniden üretilir.</li></ul></div>
+  <div class="owner">Fikir, tasarım, logo ve geliştirme: <b style="color:#e6e8ef">Mübarek ALBAYATI</b></div>
+  <div class="cta">
+   <a class="btn p" href="CodeMap.html">Atlas'ı aç →</a>
+   <a class="btn s" href="#nasil">Nasıl çalışır</a>
+  </div>
+  <p class="note">Bu sürümdeki bütün veri sahtedir: kurgusal "Atlas" hastanesi, uydurma ekran, tablo, kişi ve madde adları (DEMO-1234).
+   Gerçek kurum, kişi, hasta ya da sunucu bilgisi yoktur. Sunucuya bağlı düğmeler (Testi başlat, Bildir, Claude'a sor) bu sürümde çalışmaz.</p>
+ </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+ <a href="#ne">Ne işe yarar</a><a href="#icerik">Neler içerir</a><a href="#nasil">Nasıl çalışır</a><a href="#yetkinlik">Yetkinlikler</a><a href="#test">Yapay zekâ ile test</a>
+ <a href="#dok">Dokümantasyon</a><a href="#ekran">Ekranlar</a><a href="#araclar">Araçlar ve MCP</a><a href="#teknik">Teknik</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="ne">
+ <h2>Ne işe yarar</h2>
+ <p class="sub">Büyük bir kod tabanında "bu düğme ne yapıyor, hangi tabloya yazıyor, bu değişiklik neleri etkiler, bu madde test edildi mi" sorularının
+  cevabı birçok repoya, veritabanına ve Jira'ya dağılmıştır. Atlas bunları bir araya getirir.</p>
+ <div class="grid g3">
+  <div class="card"><h3>Yazılımcı için</h3><p>Bir ekrandan veritabanı tablosuna kadar uçtan uca akış; bir prosedürü değiştirince etkilenen ekranlar; kolon anlamları ve loglar.</p></div>
+  <div class="card"><h3>Analist ve test ekibi için</h3><p>Her Jira maddesi için test kartı: hangi ekranlar test edilecek, birlikte test edilmesi gerekenler, veritabanı değişikliği. Yapay zekâ ile otomatik test.</p></div>
+  <div class="card"><h3>Yönetim için</h3><p>Kapsam raporu, takvim, aşama dağılımı, ekip iş yükü, publish günleri ve hastane genel istatistikleri.</p></div>
+ </div>
+ <div class="grid g3" style="margin-top:16px">
+  <div class="card"><div class="stat">4 uygulama<small>klinik yönetim, e-Nabız, depo / malzeme, yönetim paneli</small></div></div>
+  <div class="card"><div class="stat">40+ sekme<small>harita, tablo, süreç, log, Jira ve istatistik görünümleri</small></div></div>
+  <div class="card"><div class="stat">1 sayfa<small>sunucusuz açılır; veri, sekme açıldıkça yüklenir</small></div></div>
+ </div>
+</section>
+
+<section id="icerik">
+ <h2>Neler içerir</h2>
+ <p class="sub">Sayfa üç gruptan oluşur: Jira paneli, Genel istatistik ve dört uygulamanın kod haritası. Her uygulama kendi rengindedir.</p>
+ <div class="grid g2">
+  <div class="card"><span class="k" style="background:var(--jr)">Jira</span><h3>Jira paneli</h3>
+   <ul><li><b>Genel Bakış:</b> kapsam raporu, takvim, aşama × proje, iş birimleri, öncelik, publish günleri</li>
+   <li><b>Ekip:</b> analist, yazılımcı ve test ekibinin madde sayısı, zorluk puanı, iş yükü</li>
+   <li><b>Pano:</b> açık maddeler aşama sütunlarında, kaç gündür beklediğiyle</li>
+   <li><b>Maddeler:</b> her maddenin test kartı, kod / prosedür / tablo ve commit'leri</li>
+   <li><b>Testler:</b> yapay zekâ testlerinin akışı, sonuçları, bulunan hatalar</li>
+   <li><b>Hasta güvenliği:</b> maddelerin risk puanı · <b>Rapor:</b> kapsam ve yönetim raporu (PDF)</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--cm)">Kod haritası</span><h3>Her uygulama için</h3>
+   <ul><li><b>Arayüz haritası:</b> hekim, hemşire, depo ve yönetici kullanıcısının menüden hangi ekrana hangi düğmeyle ulaştığı</li>
+   <li><b>Ekran ⇄ Tablo:</b> ekran → MVC aksiyonu → Web API → iş katmanı → DAL → prosedür → tablo</li>
+   <li><b>Ekran soruları:</b> muayene, hemşire değerlendirme ve izlem formlarının soruları ve görünme kuralları</li>
+   <li><b>Entity / Tablo, Kolon anlamları, Şema ilişkileri</b></li>
+   <li><b>Süreçler:</b> muayene, ilaç order, yatış, taburcu, depo transferi, e-Nabız gönderimi adım adım</li>
+   <li><b>Loglar, Switch'ler, Geçişler, Risk ısı haritası, Dış bağlantılar, Zamanlanmış işler</b></li></ul></div>
+  <div class="card"><span class="k" style="background:var(--gn)">Genel</span><h3>Hastane istatistikleri</h3>
+   <ul><li>Gün × saat yoğunluğu, aylık muayene / yatış / ameliyat / reçete / laboratuvar hacmi</li>
+   <li>Entegrasyon gönderim durumu, ilacın zamanında uygulanma oranı, kalite ve kapasite göstergeleri</li>
+   <li>Yalnız sayım okunur; kişi verisi okunmaz</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--ad)">Araçlar</span><h3>Sayfa genelinde</h3>
+   <ul><li><b>Ctrl K</b> ile ekran, prosedür, tablo, madde araması</li>
+   <li>PNG / PDF dışa aktarma, koyu / açık tema</li>
+   <li>Yapay zekâya sor: haritaya doğal dille soru</li>
+   <li>Bildir: hata ya da geliştirme isteği, ekran görüntüsüyle</li>
+   <li>Ekran kılavuzları: yapay zekânın ekranı açıp görselleriyle yazdığı kullanıcı kılavuzları</li></ul></div>
+ </div>
+</section>
+
+<section id="nasil">
+ <h2>Nasıl çalışır</h2>
+ <p class="sub">Atlas elle yazılmış bir belge değildir; kaynaklardan her gün yeniden üretilir.</p>
+ <div class="flow">
+  <div class="step"><b>1 · Kaynaklar</b><h4>Kod, veritabanı, Jira</h4><p>Uygulama repoları (C#, Razor, Angular, JS), veritabanı paket ve tabloları, Jira maddeleri ve commit geçmişi.</p></div>
+  <div class="step"><b>2 · Çıkarım</b><h4>Python üretici</h4><p>Kodu okuyup ekran → aksiyon → API → DAL → prosedür → tablo bağlarını, form sorularını, logları ve süreçleri çıkarır.</p></div>
+  <div class="step"><b>3 · Sayfa</b><h4>Tek HTML + veri</h4><p>Kod tek sayfaya gömülür; her projenin verisi ayrı dosyadadır ve sekme ilk açılınca yüklenir.</p></div>
+  <div class="step"><b>4 · Yayın</b><h4>Zamanlanmış işler</h4><p>Sunucu repoları izler, Jira'yı birkaç dakikada bir çeker, günde bir kez özet ve puanları günceller, sayfayı yeniden yayınlar.</p></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Bir düğmeden tabloya</h3>
+  <p>Örnek: muayene ekranındaki Kaydet düğmesi haritada şöyle izlenir.</p>
+  <div class="chain"><span>Muayene ekranı</span><i>→</i><span>Kaydet</span><i>→</i><span>MuayeneController.Kaydet</span><i>→</i><span>Web API</span><i>→</i>
+   <span>Utility / DAL</span><i>→</i><span>PKG_MUAYENE.KAYDET</span><i>→</i><span>KLINIK.MUAYENE_DETAY</span></div>
+  <p style="margin-top:12px">Ters yönde de çalışır: bir tablo ya da prosedür seçilince ona ulaşan bütün ekranlar listelenir (etki analizi).</p>
+ </div>
+</section>
+
+<section id="yetkinlik">
+ <h2>Yetkinlikler</h2>
+ <p class="sub">Atlas'ı fikirden yayına tek başıma tasarlayıp geliştirdim. Proje şu alanlardaki çalışmamı gösterir.</p>
+ <div class="grid g3">
+  <div class="card"><span class="k" style="background:var(--jr)">Yapay zekâ</span><h3>Yapay zekâ ajanı tasarımı</h3>
+   <p>Test, madde dokümantasyonu, ekran kılavuzu ve puanlama için görev talimatları; ajanın kullandığı MCP sunucuları; çıktının doğrulanması ve canlı izlenmesi.</p></div>
+  <div class="card"><span class="k" style="background:var(--cm)">Test</span><h3>Test otomasyonu</h3>
+   <p>Playwright ile rol bazlı tarayıcı konteynerleri, kanıt görseli, video kaydı, test planı onayı, PDF ve GIF rapor; komşu ekran kontrolü.</p></div>
+  <div class="card"><span class="k" style="background:var(--mm)">Analiz</span><h3>Statik kod analizi</h3>
+   <p>C#, Razor, Angular, JavaScript ve PL/SQL kaynaklarını okuyup ekrandan tabloya uçtan uca çağrı grafiği çıkaran üretici.</p></div>
+  <div class="card"><span class="k" style="background:var(--ad)">Arayüz</span><h3>Arayüz ve görselleştirme</h3>
+   <p>Kütüphanesiz tek sayfa uygulama: akış çizimleri, ısı haritaları, pano, raporlar; koyu / açık tema, klavye ile kullanım, otomatik yerleşim testi.</p></div>
+  <div class="card"><span class="k" style="background:var(--en)">Entegrasyon</span><h3>Entegrasyon</h3>
+   <p>Jira ve Azure DevOps REST API'leri, Git geçmişinden madde haritası, e-posta bildirimi, veritabanı geçidi.</p></div>
+  <div class="card"><span class="k" style="background:var(--gn)">Altyapı</span><h3>Sunucu ve güvenlik</h3>
+   <p>Linux, nginx, systemd zamanlayıcıları, Docker; salt okunur veri erişimi, metin maskeleme, anahtarların modelden ve sayfadan uzak tutulması.</p></div>
+ </div>
+</section>
+
+<section id="test">
+ <h2>Yapay zekâ ile madde testi</h2>
+ <p class="sub">Test aşamasındaki bir Jira maddesi için "Testi başlat" denince, tasarladığım yapay zekâ ajanı (Claude modeli) maddeyi ve kod değişikliğini okur,
+  kendi yazdığım MCP araçlarıyla tarayıcıyı ve veritabanını kullanarak maddeyi bir analist gibi test eder.</p>
+ <div class="grid g2">
+  <div class="card"><h3>Adımlar</h3>
+   <ul><li><b>Plan:</b> madde, commit'ler ve kod haritasından test planı çıkarılır; analist planı düzeltip onaylar</li>
+   <li><b>Hazırlık:</b> ekranın istediği test verisi test hastasına girilir</li>
+   <li><b>Tarayıcı:</b> doktor ve hemşire kullanıcılarıyla ekran açılır, kayıt / güncelleme / silme denenir</li>
+   <li><b>Doğrulama:</b> yazılan kayıt veritabanından salt okunur sorguyla kontrol edilir</li>
+   <li><b>Komşu ekranlar:</b> değişen kodu kullanan diğer ekranlar da açılıp bakılır</li>
+   <li><b>Sonuç:</b> geçti / kısmi / kaldı, bulunan hatalar, kanıt görselleri, PDF rapor</li></ul></div>
+  <div class="card"><h3>Çıktılar</h3>
+   <ul><li>Canlı akış: test sürerken tarayıcı ekranı ve adımlar sayfada izlenir</li>
+   <li>Test videosu: anlatımla birlikte, boş anlar kesilmiş halde</li>
+   <li>Jira'ya ekleme: PDF ve görseller maddeye kişinin kendi hesabıyla eklenir</li>
+   <li>Yazılımcıya geri gönderme: analist diliyle hazır kısa yorum</li>
+   <li>Dokümantasyon: madde için görselli belge, testsiz de üretilebilir</li></ul></div>
+ </div>
+</section>
+
+<section id="dok">
+ <h2>Yapay zekâ ile dokümantasyon</h2>
+ <p class="sub">Aynı ajan altyapısı test yazmanın yanında belge de yazar: her Jira maddesi için madde dokümanı, her ekran için kullanıcı kılavuzu.</p>
+ <div class="grid g2">
+  <div class="card"><span class="k" style="background:var(--jr)">Madde</span><h3>Madde dokümantasyonu</h3>
+   <ul><li>Tek düğmeyle, test beklemeden üretilir</li>
+   <li>İçerik: yazılımcı, analist ve test sorumlusu; istenen iş; yapılan iş görselleriyle; değişikliğin yeri; veritabanı değişikliği; varsa test sonucu</li>
+   <li>Görseller önceki testten alınır, yoksa ajan ekranı test hastasında açıp kendisi çeker</li>
+   <li>Yalnız entegrasyon tarafı olan maddede tarayıcı açılmaz, maddenin ekleri kullanılır</li>
+   <li>PDF olarak hazırlanır, tek tıkla Jira maddesine eklenir</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--cm)">Kılavuz</span><h3>Ekran kılavuzları</h3>
+   <ul><li>Bir betik ekranı salt okunur tarar, temiz görselleri ve öğelerin yerini çıkarır</li>
+   <li>Ajan koddan kılavuz metnini yazar, ikinci bir ajan her görseli denetler; kişi bilgisi görülürse kılavuz yayınlanmaz</li>
+   <li>Her öğede kimde çıktığı etiketlenir: Doktor, Hemşire, Ortak</li>
+   <li>Bölümler, düğmeler, türler, renkler ve o ekrandan açılan pencereler anlatılır</li>
+   <li>Çıktı: PDF ve etkileşimli kılavuz sayfası</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--mm)">Sayfa</span><h3>Etkileşimli kılavuz</h3>
+   <ul><li>Ekran başına tek büyük görsel, üzerinde numaralı çerçeveler</li>
+   <li>Açıklama çerçevenin üzerine gelince ya da yandaki listede görünür</li>
+   <li>Rol, servis ve yaş süzgeci: süzgece uymayan öğeler gizlenir</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--ad)">Otomatik</span><h3>Kendiliğinden güncellenen bilgi</h3>
+   <ul><li>Her madde için commit'lerden çıkarılan harita: ekran, kod, prosedür, tablo</li>
+   <li>Gün sonunda maddelere tür, zorluk ve hasta güvenliği puanı</li>
+   <li>Her sekme ve özellik için tarihli iç belgeler; kararlar ve "dikkat" notları</li></ul></div>
+ </div>
+</section>
+
+<section id="ekran">
+ <h2>Ekranlar</h2>
+ <p class="sub">Sahte veriyle alınmış görüntüler. Tamamını görmek için <a href="CodeMap.html">Atlas'ı açın</a>.</p>
+ <div class="grid g2">
+  <figure class="shot"><img src="docs/ekran/jira-genel.jpg" alt="Jira genel bakış" loading="lazy"><figcaption>Jira · Genel Bakış: kapsam raporu ve aşama × proje</figcaption></figure>
+  <figure class="shot"><img src="docs/ekran/jira-ekip.jpg" alt="Jira ekip" loading="lazy"><figcaption>Jira · Ekip: rol bazında madde, puan ve iş yükü</figcaption></figure>
+  <figure class="shot"><img src="docs/ekran/jira-madde.jpg" alt="Madde kartı" loading="lazy"><figcaption>Jira · Maddeler: maddenin test kartı</figcaption></figure>
+  <figure class="shot"><img src="docs/ekran/jira-test-akis.jpg" alt="Test akışı" loading="lazy"><figcaption>Testler · Akış: yapay zekâ testlerinin sonuçları ve bulunan hatalar</figcaption></figure>
+  <figure class="shot"><img src="docs/ekran/cm-arayuz.jpg" alt="Arayüz haritası" loading="lazy"><figcaption>Kod haritası · Arayüz haritası: hekimin ulaştığı ekranlar</figcaption></figure>
+  <figure class="shot"><img src="docs/ekran/cm-ekran-tablo.jpg" alt="Ekran tablo akışı" loading="lazy"><figcaption>Kod haritası · Ekran ⇄ Tablo: ekrandan tabloya katman katman</figcaption></figure>
+  <figure class="shot"><img src="docs/ekran/genel.jpg" alt="Genel istatistik" loading="lazy"><figcaption>Genel · Yönetici: ilaç uygulama ve bölüm göstergeleri</figcaption></figure>
+ </div>
+</section>
+
+<section id="araclar">
+ <h2>Kullanılan araçlar ve MCP'ler</h2>
+ <p class="sub">Yapay zekâ ajanının tarayıcıyı ve veritabanını kullanabilmesi için MCP sunucularını kendim yazdım. Modele doğrudan anahtar verilmez;
+  her araç yalnız işin gerektirdiği kadarını açar.</p>
+ <div class="grid g2">
+  <div class="card"><span class="k" style="background:var(--cm)">MCP</span><h3>Tarayıcı MCP'si (Atlas'ın kendi sunucusu)</h3>
+   <p>Python ile yazılmış stdio vekili; Docker'daki Playwright MCP'nin önünde durur. Her rol (doktor, hemşire, yetkili) kendi konteynerindedir.</p>
+   <ul><li><b>tarayici</b>: sayfa açma, tıklama, yazma (Playwright MCP araçları)</li>
+   <li><b>gorsel_al / gorsel_numarala / gorsel_boyut / gorsel_temizle</b>: kırmızı kutulu, numaralı kanıt görseli</li>
+   <li><b>kimlik_gir</b>: onay formundaki kullanıcı adı / şifreyi Claude görmeden doldurur</li>
+   <li><b>pdf_al / pdf_oku / pdf_gorsel</b>: ekranın ürettiği PDF'i alıp okur</li>
+   <li>Kayıt ve gönderme istekleri işe göre kesilir; ekran videoya alınır</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--mm)">MCP</span><h3>Veritabanı MCP'si (Atlas'ın kendi sunucusu)</h3>
+   <p>Kurum içi veritabanı geçidine iş başına jetonla bağlanan salt okunur araç.</p>
+   <ul><li><b>sorgu</b>: salt okunur SQL (kişi verisi döndüren sorgu reddedilir)</li>
+   <li><b>nesne_ara / tablo_yapisi / kaynak</b>: tablo, kolon, paket ve prosedür kaynağı</li>
+   <li><b>veri_yaz</b>: yalnız test ortamına, işaretli test verisi</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--jr)">Claude</span><h3>Claude Code</h3>
+   <ul><li>Sunucuda başsız çalışma (<code>claude -p</code>, <code>--output-format stream-json</code>, <code>--mcp-config</code>); ilerleme olay olay okunup sayfada canlı gösterilir</li>
+   <li>İşe göre model ve efor: test, dokümantasyon, kılavuz, gün sonu özeti, zorluk ve risk puanı</li>
+   <li>İsteyen kişi kendi Claude hesabıyla çalıştırır (<code>setup-token</code>; anahtar yalnız iş süresince bellekte)</li>
+   <li>Görevler talimat dosyalarına bölünmüştür (test, dokümantasyon, kılavuz, anlatım, yorum dili)</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--ad)">Geliştirme</span><h3>Geliştirirken</h3>
+   <ul><li>Claude Code masaüstü uygulaması: konu başına ayrı oturum, beceriler (kod haritası sorgusu, madde testi)</li>
+   <li>Atlassian (Jira) MCP: madde okuma, yorum ve ek</li>
+   <li>Chrome DevTools MCP ve yerleşik tarayıcı: sayfayı açıp ekran görüntüsüyle kontrol</li>
+   <li>Veritabanı ve repo MCP'si: ortamlar arası şema / kod farkı, salt okunur repo okuma</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--en)">Servisler</span><h3>Bağlanılan servisler</h3>
+   <ul><li>Jira REST API: maddeler, geçmiş, yorum, ek, aşama geçişi</li>
+   <li>Azure DevOps REST API: release'ler, pipeline'lar, commit'ler</li>
+   <li>Git: uygulama repoları her 15 dakikada çekilir</li>
+   <li>E-posta (SMTP): Bildir formundan gelen hata ve istekler</li></ul></div>
+  <div class="card"><span class="k" style="background:var(--gn)">Altyapı</span><h3>Sunucu ve tarayıcı</h3>
+   <ul><li>Linux, nginx (sayfa + API), systemd zamanlayıcıları: repo izleme, Jira yenileme, gün sonu, sabah publish günleri, öğleden sonra istatistik</li>
+   <li>Docker: Playwright + Chromium tarayıcı konteyneri</li>
+   <li>Playwright video kaydı, canlı yayın (MJPEG), GIF ve PDF üretimi</li>
+   <li>Node.js: JS sözdizimi denetimi</li></ul></div>
+ </div>
+</section>
+
+<section id="teknik">
+ <h2>Teknik</h2>
+ <p class="sub">Bağımlılığı az, sunucuda ve yerelde aynı çalışan bir yapı.</p>
+ <div class="card" style="padding:4px 8px">
+ <table>
+  <tr><th>Katman</th><th>Kullanılan</th></tr>
+  <tr><td>Üretici</td><td>Python 3.12, yalnız standart kütüphane; tek giriş noktası, komut başına modül</td></tr>
+  <tr><td>Sayfa</td><td>Saf HTML / CSS / JavaScript, harici kütüphane yok; proje başına veri dosyası, ihtiyaç anında yükleme</td></tr>
+  <tr><td>Okunan kaynaklar</td><td>C# / ASP.NET MVC ve Web API, Razor, Angular, JavaScript, Oracle PL/SQL paketleri, Jira REST API, Azure DevOps release'leri</td></tr>
+  <tr><td>Sunucu</td><td>Linux, nginx, systemd zamanlayıcıları; repo izleme, Jira yenileme, gün sonu özeti, sabah publish günleri</td></tr>
+  <tr><td>Test</td><td>Claude Code + Playwright tarayıcısı (Docker konteynerinde, rol başına ayrı), video kaydı, PDF / GIF üretimi</td></tr>
+  <tr><td>Güvenlik</td><td>Veritabanı salt okunur; Jira metinleri ve test kayıtları maskelenir; anahtarlar sayfaya ve modele verilmez</td></tr>
+  <tr><td>Kontrol</td><td>JS sözdizimi denetimi, kural testleri, tarayıcıda yerleşim sayımı (taşan / kesilen yazı), çıktı karşılaştırma</td></tr>
+ </table>
+ </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">© 2026 Mübarek ALBAYATI. Atlas'ın fikri, tasarımı, logosu ve bütün geliştirmesi ona aittir; tüm hakları saklıdır. · Bu vitrin sürümündeki bütün veri sahtedir.</div></footer>
+
+<script>
+(function(){
+ var ids=[].map.call(document.querySelectorAll('main section'),function(s){return s.id});
+ function show(){
+  var h=location.hash.slice(1);if(ids.indexOf(h)<0)h=ids[0];
+  document.querySelectorAll('main section').forEach(function(s){s.classList.toggle('on',s.id===h)});
+  document.querySelectorAll('nav.toc a').forEach(function(a){var on=a.getAttribute('href')==='#'+h;a.classList.toggle('on',on);if(on)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16});
+ }
+ window.addEventListener('hashchange',function(){show();var n=document.querySelector('nav.toc');if(n&&scrollY>n.offsetTop)scrollTo(0,n.offsetTop)});
+ show();
+})();
+</script>
+</body>
+</html>
