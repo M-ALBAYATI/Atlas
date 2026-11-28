@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/atlas-logo.svg" width="120" alt="Atlas logosu"></p>
+<p align="center"><img src="docs/atlas-logo.svg" width="96" alt="Atlas logosu"><br><img src="docs/atlas-wordmark.svg" width="420" alt="Atlas Medical"></p>
 
 # Atlas — hastane yazılımı için kod haritası, Jira paneli ve yapay zekâ ile test otomasyonu
 
