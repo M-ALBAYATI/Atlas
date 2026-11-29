@@ -1,0 +1,131 @@
+/* Açık tema (Buz): cool grey-blue page, white panels, a hairline border and a very light shadow. On screen it is
+   html[data-theme=light].acik (set by tema.js); the data-theme=light rules in style.css stay as the PNG / PDF light ground and are
+   not changed. Every rule here starts with html.acik.acik[data-theme=light] so it sits above the export rules it replaces.
+   Category colours reach the page as light tones made for the dark ground; tema.js writes their dark tone for text (--a-tl). */
+/* theme button (both themes): in the header, left of the sign-in box and in its shape; it shows the theme a click brings (sun = Açık, moon = Koyu) */
+.ptop>.pwho{display:flex;align-items:center;gap:6px}#pwho:empty{display:none}
+.ptema{all:unset;box-sizing:border-box;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer;color:#fff;
+  background:color-mix(in srgb,#0b0618 55%,transparent);border:1px solid color-mix(in srgb,#fff 16%,transparent);transition:background .15s}
+.ptema:hover{background:color-mix(in srgb,#fff 16%,transparent)}.ptema:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ptema .pt-k,html.acik .ptema .pt-a{display:none}html.acik .ptema .pt-k{display:block}
+html.acik{color-scheme:light;--a-bg:#EDF1F6;--a-surf:#FFFFFF;--a-alt:#F3F6FA;--a-line:#D2DAE5;--a-ink:#17212E;--a-mute:#526072;
+  --a-sh:0 1px 2px rgba(16,32,56,.07);--a-tl:.46;--th:#5B21B6}
+html.acik.xlight{--a-bg:#FFFFFF;--a-sh:none}
+/* project colours: dark enough to be read as text on white (4.5:1 and above) */
+html.acik body{--app:#6D28D9;--appd:#6D28D9;--pj:#8B5CF6;--pjd:#6D28D9}
+html.acik body[data-app=cm]{--app:#1D5FC9;--appd:#1D5FC9;--pj:#4F8FF0;--pjd:#1D5FC9}
+html.acik body[data-app=en]{--app:#C0206A;--appd:#C0206A;--pj:#E0558F;--pjd:#C0206A}
+html.acik body[data-app=mm]{--app:#12794B;--appd:#12794B;--pj:#2FAE78;--pjd:#12794B}
+html.acik body[data-app=ad]{--app:#C2410C;--appd:#C2410C;--pj:#E8743B;--pjd:#C2410C}
+html.acik body[data-app=gn]{--app:#A21CAF;--appd:#A21CAF;--pj:#D946EF;--pjd:#A21CAF}
+/* ground, text, lines */
+html.acik.acik[data-theme=light],html.acik.acik[data-theme=light] body{--bg:var(--a-bg);--ink:var(--a-ink);--mute:var(--a-mute);--line:var(--a-line);background:var(--a-bg)}
+html.acik.acik[data-theme=light] main,html.acik.acik[data-theme=light] main>section{background:var(--a-bg);--ink:var(--a-ink);--mute:var(--a-mute);--line:var(--a-line);color:var(--a-ink);border-color:transparent}
+html.acik.acik[data-theme=light] *{--panel:var(--a-surf)}
+html.acik.acik[data-theme=light] :is(main .card,main .bar,.nv-bar,.note,.br-row,.jt-col,.jt-bc,.jt-p,details.sm-sec,.fm-col,.pcol,.pub-db){--ink:var(--a-ink);--mute:var(--a-mute);color:var(--a-ink);
+  background-color:var(--a-surf);background-image:none;border-color:var(--a-line);box-shadow:var(--a-sh)}
+html.acik.acik[data-theme=light] main>section .br-h,html.acik.acik[data-theme=light] main>section .br-h *{color:var(--pjd,var(--a-ink))}
+html.acik.acik[data-theme=light] #v-jpub .pub-nav :is(button,.pub-now,.pub-scn,span){color:var(--a-ink);border-color:var(--a-line)}
+html.acik.acik[data-theme=light] :is(.jr-k,details.jr-g>summary>span,details.jr-sg>summary>span){color:var(--a-ink)}
+/* second row of tabs: plain buttons, the open one filled in the project colour */
+html.acik nav{border-bottom-color:var(--a-line)}
+html.acik.acik[data-theme=light] nav button[data-v]:not(.on){background:var(--a-surf);border:1px solid var(--a-line);box-shadow:none;color:var(--a-ink)}
+html.acik.acik[data-theme=light] nav button[data-v]:not(.on):hover{background:color-mix(in srgb,var(--app) 10%,var(--a-surf));border-color:color-mix(in srgb,var(--app) 50%,var(--a-line))}
+html.acik.acik[data-theme=light] nav button[data-v].on,html.acik.acik[data-theme=light] nav button[data-v].on:hover{background:var(--app);border-color:var(--app);box-shadow:none;color:#fff}
+html.acik nav>.h-ico{background:color-mix(in srgb,var(--app) 9%,var(--a-surf));border-color:color-mix(in srgb,var(--app) 40%,var(--a-line))}
+/* buttons, inputs, view picker, table heading, dropdown */
+html.acik.acik[data-theme=light] main button:not(.on),html.acik.acik[data-theme=light] input,html.acik.acik[data-theme=light] textarea{background-color:var(--a-surf);border-color:var(--a-line)}
+html.acik.acik[data-theme=light] main button:not(.on):hover{background-color:color-mix(in srgb,var(--app) 10%,var(--a-surf))}
+html.acik.acik[data-theme=light] .fm-vw button.on,html.acik.acik[data-theme=light] .fm-vw button.on:hover{background:var(--app);color:#fff}
+html.acik.acik[data-theme=light] main .ptabs:not(.l1){background:var(--a-alt)}
+/* window and table headers: a purple-pink strip (the band's tones), so they stand apart from the white body; button rows of windows get the soft ground */
+html.acik.acik[data-theme=light] :is(.bd-hd,.rp-hd,.sor-hd,.fp-hd){background:linear-gradient(90deg,#EEE4FC,#FAE6F2);border-bottom:1px solid #DCC9F2}
+html.acik.acik[data-theme=light] .bd-ft{background:var(--a-alt);border-top:1px solid var(--a-line)}
+html.acik.acik[data-theme=light] thead th{background:#F4E8F9;border-bottom:1px solid #DCC9F2}
+html.acik.acik[data-theme=light] .fx-btn{background-color:var(--a-surf)}
+html.acik.acik[data-theme=light] .fx-list{background:var(--a-surf);border-color:var(--a-line);box-shadow:0 8px 24px rgba(20,28,45,.14);backdrop-filter:none}
+/* the open project tab on the band joins the page */
+html.acik.acik[data-theme=light] .ptabs.l1 button.on{background:var(--a-bg);--tb:var(--a-bg);color:var(--app)}
+/* a badge filled with its colour keeps dark text */
+html.acik.acik[data-theme=light] :is(.jr-pre,.jr-sdt){color:#10131F}
+html.acik.acik[data-theme=light] .jr-pre.jr-side{color:oklch(from var(--pc) var(--a-tl) c h)}
+/* Maddeler: stage row and item card; Pano: column and card */
+html.acik.acik[data-theme=light] details.sm-sec.jr-t{background:var(--a-surf)!important}
+html.acik.acik[data-theme=light] details.jr-g>summary{background:color-mix(in srgb,var(--kc) 9%,var(--a-surf));border-color:color-mix(in srgb,var(--kc) 38%,var(--a-line))}
+html.acik.acik[data-theme=light] .jp-c{background:var(--a-surf)}
+html.acik.acik[data-theme=light] .jp-k{background:color-mix(in srgb,var(--pc) 5%,var(--a-surf))}
+/* Genel Bakış: report badges */
+html.acik.acik[data-theme=light] .jrr-r :is(.jy-pr,a.jrr-k,.jrr-pc),html.acik.acik[data-theme=light] :is(.jym-is,.jym-b b,.jym-isik>b){color:oklch(from var(--pc) var(--a-tl) c h)}
+html.acik.acik[data-theme=light] :is(.jrr-r .jrr-gl b,.jym-gl b){color:oklch(from #facc15 var(--a-tl) c h)}
+/* row under the pointer: the dark tone of the row's own colour, a thin frame and a soft shadow (the glow of the dark theme does not show on white) */
+html.acik.acik[data-theme=light] :is(details.sm-sec,details.sw-k,details.hg-r,details.jt-p,details.cp-k):is(:not([open]):hover,[open]:has(>summary:hover)),
+html.acik.acik[data-theme=light] :is(.br-sec .br-row,.rk-row,.cp-row,div.jt-p,details.jr-g>summary,.jp-k,.jx-done>.jx-hd):hover{--hvd:oklch(from var(--hv) .56 c h);border-color:var(--hvd)!important;
+  box-shadow:0 0 0 1.5px var(--hvd),0 2px 8px rgba(16,32,56,.10),inset 0 0 0 999px color-mix(in srgb,var(--hv) 9%,transparent)!important}
+html.acik.acik[data-theme=light] :is(.jw-r,details.jr-sg>summary):hover{--hvd:oklch(from var(--hv) .56 c h);background-color:color-mix(in srgb,var(--hv) 14%,transparent);box-shadow:0 0 0 1.5px var(--hvd)}
+/* the band in the light theme: light purple running to pink (the user's pick among four tones), dark wordmark, project names in their dark
+   tones, white tool buttons; the layout is the dark theme's. The logo sits on the band itself: a see-through tile with a thin frame in the
+   band's tone, the outline dark violet to cyan, the four project marks in deeper tones, a soft shadow in place of the glow. */
+html.acik body{--band:#E2D5FB;--bandm:#EADBF9;--band2:#F7E4F1;--bn-ink:#2A2140;--bn-bd:#CDB9F2}
+html.acik .ptop{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--bn-bd) 70%,var(--a-line))}
+html.acik .ptabs button{color:#3B3358}
+html.acik .ptxt b,html.acik .pbrand :is(.pb1,.pb2){color:#2E1A6B}
+html.acik .pbrand .pbl{color:#9D174D}
+html.acik .pbk path{stroke:#DB2777}
+html.acik .pbk .pbk-p{stroke:#7C3AED;filter:none}
+html.acik .ptabs.l1 button[data-g=jr]{color:#4C1D95}html.acik .ptabs.l1 button[data-g=gn]{color:#701A75}html.acik .ptabs.l1 button[data-g=cm]{color:#164E63}
+html.acik .ptabs.l1 button[data-g=en]{color:#831843}html.acik .ptabs.l1 button[data-g=mm]{color:#14532D}html.acik .ptabs.l1 button[data-g=ad]{color:#7C2D12}
+html.acik .ptabs.l1 button:not(.on):hover{background:rgba(46,26,107,.08)}
+html.acik .ptabs.l1 .sep{background:rgba(46,26,107,.25)}
+html.acik.acik[data-theme=light] .ptabs.l1 button.on{box-shadow:inset 0 3px 0 var(--app)}
+html.acik .ptop>.tools button{color:var(--bn-ink);background:#fff;border:1px solid color-mix(in srgb,var(--app) 45%,#fff)}
+html.acik .ptop>.tools button:hover{background:color-mix(in srgb,var(--app) 10%,#fff)}
+html.acik .ptop>.tools button svg{color:var(--app)}
+html.acik .ptop>.tools button kbd{color:var(--a-mute);border-color:var(--a-line);background:var(--a-alt)}
+html.acik .ptop .jg-box,html.acik .ptema{background:#fff;border-color:var(--bn-bd);color:var(--bn-ink)}
+html.acik .ptema:hover{background:#F3EEFE}html.acik .ptema:focus-visible{outline-color:var(--app)}
+html.acik .jg-box :is(.jg-nm,button){color:var(--bn-ink)}
+html.acik .jg-box button.jg-in{color:var(--bn-ink)!important}
+html.acik .jg-sp{background:var(--bn-bd)}
+
+html.acik .plogo>rect{fill:rgba(255,255,255,.34);stroke:var(--bn-bd);stroke-width:.8}
+html.acik .plogo #lgr stop:nth-child(1){stop-color:#7C3AED}html.acik .plogo #lgr stop:nth-child(2){stop-color:#6D28D9}html.acik .plogo #lgr stop:nth-child(3){stop-color:#0891B2}
+html.acik .plogo #lge stop{stop-color:#DB2777}
+html.acik .plogo :is(.plg-p,.plb-p,.plc-p,.plt-p){stroke:#DB2777;filter:none}
+html.acik .plogo [stroke="#22d3ee"]{stroke:#0891B2}html.acik .plogo [fill="#22d3ee"]{fill:#0891B2}
+html.acik .plogo [stroke="#ffb74d"]{stroke:#D97706}html.acik .plogo [fill="#ffb74d"]{fill:#D97706}
+html.acik .plogo [stroke="#81c784"]{stroke:#16A34A}html.acik .plogo [fill="#81c784"]{fill:#16A34A}
+html.acik .plogo [stroke="#f472b6"]{stroke:#DB2777}html.acik .plogo [fill="#f472b6"]{fill:#DB2777}
+html.acik .plogo [fill="#140d2e"]{fill:rgba(255,255,255,.72)}
+html.acik .plogo circle[stroke="#fff"]{stroke:#F1E6FA}
+/* per tab: what the colour layer cannot reach. White text on a tint of its own colour turns dark */
+html.acik.acik[data-theme=light] :is(.jt-pbar i,.jt-mgr,.psb-bar i,.pm b .pk,.pc span.on:is(.ph-an,.ph-dev,.ph-uat)){color:#10131F}
+html.acik.acik[data-theme=light] .pc span:not(.on){background:color-mix(in srgb,var(--a-mute) 12%,transparent)}
+html.acik.acik[data-theme=light] .pub-lbl>.pub-scn em{color:#2E1A6B}
+html.acik.acik[data-theme=light] a.jr-k{color:var(--a-ink)!important}
+html.acik.acik[data-theme=light] #v-jtest .jr-tr{color:oklch(from var(--sc) var(--a-tl) c h)!important}
+html.acik.acik[data-theme=light] .hg-k{color:var(--app)}
+html.acik.acik[data-theme=light] .br-dp-do>span{color:#006774}html.acik.acik[data-theme=light] .br-dp-who>span{color:#B84300}html.acik.acik[data-theme=light] .br-dp-to>span{color:#7A5F00}
+html.acik.acik[data-theme=light] .br-card .jr-pre{background:color-mix(in srgb,var(--pc) 45%,#fff)}
+html.acik.acik[data-theme=light] .rk-lv{color:#fff}html.acik.acik[data-theme=light] .rk-lv[style*=e0a23a]{color:#10131F}
+/* Loglar: the group badge takes its colour inline; the card carries the same colour as --sc */
+html.acik.acik[data-theme=light] details.mx-k>summary .kb[style*="color"]{color:oklch(from var(--sc) var(--a-tl) c h)!important;border-color:oklch(from var(--sc) .62 c h)!important}
+html.acik.acik[data-theme=light] .gn-al{color:#fff}
+html.acik{--w:#C0364A}
+html.acik body[data-app=mm]{--mc-td:#945500}html.acik body[data-app=en]{--ec-td:#945500}
+html.acik.acik[data-theme=light] .ep-no{color:#fff;background:var(--app)}
+html.acik.acik[data-theme=light] .ml-sql pre{background:var(--a-alt)}
+html.acik.acik[data-theme=light] .br-jfp{color:oklch(from var(--app) .42 c h)}
+html.acik{--r:#22698A}
+/* no neon in the light theme (user's decision): glows, light trails and running rings are off; tema.js drops the glow part of the
+   page's own shadows, filters and text shadows. What a ring or pulse marks stays, drawn flat. */
+html.acik :is(.plg-p,.plb-p,.plc-p,.plt-p,.plz,.pbk-p),html.acik .pbrand :is(.pb1,.pb2)::after{display:none}
+html.acik :is(.plogo,.plogo *,.pbk path,.jg-lg,.jt-ic,.pedge path,.node rect,.sn rect,.sl,.finfo circle,#nvt rect.b){filter:none!important}
+html.acik :is(.pc span.kd,.pc span.plan)::before,html.acik :is(.jt-full,.jt-keys a.jt-kd,.jt-lk)::before{animation:none;background:var(--c,var(--pc))}
+html.acik .pc span.today{animation:tdyl 1.2s ease-in-out infinite}
+html.acik .jg-c.on .jg-lg{animation:none}
+html.acik :is(.jx-on::before,.jx-ph.is-now i,.jx-st li.is-now .jx-si){animation:acNabiz 1.6s ease-in-out infinite}
+html.acik #nvt :is(.nc.flash,.nvr.flash){animation-name:acFlash}html.acik #nvt :is(.nc.hit:not(.nf-n),.nvr.hit){animation-name:acHit}
+@keyframes acNabiz{50%{opacity:.45}}
+@keyframes acFlash{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 3px #D97706}}
+@keyframes acHit{0%,100%{box-shadow:0 0 0 1px color-mix(in srgb,var(--app) 45%,transparent)}50%{box-shadow:0 0 0 3px var(--app)}}
+html.acik.acik[data-theme=light] main details:not(.jt-p):not(.jr-g):not(.jr-sg):not(.jt-bc)>summary:hover{background:transparent}

@@ -90,4 +90,24 @@ asıl sayfaya (`CodeMap.html`) gider. Veri dosyaları (`atlas-*.js`) sekme ilk a
 
 - Tek sayfa, saf HTML / CSS / JavaScript; harici kütüphane yok.
 - Asıl sürümde harita, Python 3.12 (yalnız standart kütüphane) ile kaynak kod ve veritabanı nesnelerinden üretilir; Jira verisi Jira REST API'den çekilir;
-  testler bir sunucuda Claude Code ve Playwright tarayıcısıyla koşturulur. Bu depo yalnız üretilmiş sayfayı (sahte veriyle) içerir.
+  testler bir sunucuda Claude Code ve Playwright tarayıcısıyla koşturulur. Bu depo üretilmiş sayfayı (sahte veriyle) ve kaynak kodun
+  temizlenmiş kopyasını (`src/`) içerir.
+
+## Kaynak kod
+
+`src/` Atlas'ın kaynak kodudur; kök klasördeki sayfa bu koddan üretilir.
+
+| Klasör | İçerik |
+|---|---|
+| `codemap.py`, `core/` | Python 3.12 (yalnız standart kütüphane) üretici: C#, Razor / JS, Angular ve PL/SQL ayrıştırıcıları, SQLite kod grafı, ekran ⇄ tablo akışı, arayüz haritası, sayfa ve veri dosyalarının üretimi, Jira / publish / genel istatistik araçları |
+| `domains/medical/` | Dört projeye (Clinical Management, E-Nabız, Material Management, CM Admin) özel ayrıştırma ve sekmeler; Jira paneli ve Genel sekmesinin kodu |
+| `web/` | Ön yüz: sayfa iskeleti (`shell.html`), ortak JavaScript ve CSS, etkileşimli kılavuz sayfası |
+| `server/` | Sunucu: zamanlanmış işler ve yayın, API, yapay zekâ test / dokümantasyon koşturucusu, tarayıcı ve veritabanı MCP sunucuları, Docker'daki Playwright tarayıcısı, nginx örneği, Claude talimatları |
+| `tests/` | Kural testleri, yerleşim testi, çıktı karşılaştırma |
+
+Komutlar `python -I src/codemap.py --help` ile listelenir. Gerçek kaynaklar (kod repoları, veritabanı, Jira, sunucu) bu depoda yoktur:
+kod onlar olmadan graf üretmez; kök klasördeki sayfa sahte örnek veriyle çalışır. Kopya kurum verisi içermez: veri ve üretilmiş veri
+dosyaları, ekran görüntüleri, notlar ve iç belgeler alınmamış; sunucu, adres, şema, veritabanı nesnesi, kişi ve madde adları sahte
+karşılıklarıyla değiştirilmiştir (ekip ve publish listeleri örnek kişilerdir). Anahtar ve şifre değeri yoktur, yalnız adları geçer.
+
+Kaynak kodun sahibi ve geliştiricisi: Mübarek ALBAYATI.

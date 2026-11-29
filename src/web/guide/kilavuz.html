@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ekran kılavuzu</title>
+<style>/*@css*/</style></head>
+<body>
+<header class="ust">
+<button id="yanac" type="button" aria-label="Yan menüyü aç ya da kapat" title="Yan menü">&#9776;</button>
+<a class="marka" id="marka" href="#"></a>
+<input id="ara" type="search" placeholder="Düğme ya da pencere adı" autocomplete="off" aria-label="Kılavuzda ara">
+<span class="suz">
+<label class="anh" title="Kapalıyken açıklama çerçevenin üzerine gelince açılır; açıkken görselin sağında listelenir"><input type="checkbox" id="acik"><span></span>Açıklamalar</label>
+<label>Rol<select id="f-rol"><option value="">Hepsi</option><option value="dr">Doktor</option><option value="hm">Hemşire</option></select></label>
+<label>Servis<select id="f-servis"><option value="">Hepsi</option></select></label>
+<label>Yaş<select id="f-yas"><option value="">Hepsi</option><option value="&lt;18">18 yaş altı</option><option value="&gt;=18">18 yaş ve üstü</option></select></label>
+<button id="temizle" type="button" hidden>Süzgeçleri kaldır</button>
+</span>
+</header>
+<div class="govde"><nav id="yan" aria-label="Ekranlar ve pencereler"></nav><main id="ic"></main></div>
+<script>var KV={veri:{},bekle:{},yukle:function(k,d){KV.veri[k]=d;(KV.bekle[k]||[]).forEach(function(f){f()});delete KV.bekle[k]}};</script>
+<script src="veri/index.js"></script>
+<script>/*@js*/</script>
+</body></html>
